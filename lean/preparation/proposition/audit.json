@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inclusions at n = 2 and k = 1 follow from non-strict lower bounds. For n = 1, k = 1 the extrapolated inequality would read 3/2 ≥ 5/3.",
+      "clause": "domain",
+      "conclusion": "For each admitted pair the consequent is the same three-term lower bound, evaluated at that pair.",
+      "definitions": "Integers satisfying the two positive lower bounds correspond uniquely to natural numbers satisfying the same bounds.",
+      "dependencies": "Lean uses the natural-number type and standard order from the Mathlib import. The bounds use no conjectural assumption.",
+      "hypotheses": "The implications admit every n ≥ 2 and every k ≥ 1. They impose no primality or coprimality condition.",
+      "nonvacuity": "The pair n = 2 and k = 1 satisfies both antecedents, as does every larger pair.",
+      "quantifiers": "Conjecture 7 says “For every integers k ≥ 1 and n ≥ 2, we have”. Both quantifiers are universal and independent, so they may be interchanged.",
+      "scope_and_credit": "The domain belongs to S. I. Dimitrov's §2 Conjecture 7 in arXiv:2606.12484v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary n = 2 gives φ(2) = 1. The paper's convention φ(1) = 1 agrees with the function, and n = 1 lies outside the conjecture.",
+      "clause": "totient",
+      "conclusion": "The cast of the totient is used in the φ + ψ and φ + σ sums, with the powers taken after each addition.",
+      "definitions": "§1 says “The Euler totient function is denoted by φ(n) and represents the number of integers up to n that are relatively prime to n. It satisfies” The displayed definition is \\varphi(n)=\\prod_{i=1}^{k}p_{i}^{a_{i}-1}(p_{i}-1)\\,,\\hskip 20.00003pt\\varphi(1)=1\\,. Nat.totient counts the positive coprime residues up to n and agrees with that product.",
+      "dependencies": "Mathlib supplies Nat.totient and the natural-to-real coercion in the local definition of a.",
+      "hypotheses": "The source supplies an integer n ≥ 2. This gives a positive argument for the coprime count and the prime decomposition.",
+      "nonvacuity": "The totient is positive on the admitted range because 1 is relatively prime to every such n.",
+      "quantifiers": "For each natural n in the domain the same totient value is used for every natural exponent k.",
+      "scope_and_credit": "The Euler totient convention is taken from §1 of Dimitrov's fixed paper version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the quotient is 2/2 = 1 with exact division, and the remaining product is 3. The empty products at n = 1 give 1 as in §1.",
+      "clause": "dedekind-psi",
+      "conclusion": "The natural-number psi is cast unchanged by let b : ℝ := psi and used in the φ + ψ and ψ + σ sums.",
+      "definitions": "In §1, “We also consider the Dedekind psi function, defined multiplicatively by” introduces \\psi(n)=\\prod_{i=1}^{k}p_{i}^{a_{i}-1}(p_{i}+1)\\,,\\hskip 20.00003pt\\psi(1)=1. From n=\\prod_{i=1}^{k}p_{i}^{a_{i}}\\,. the exact natural quotient by the product of the distinct primes is the product of pᵢ^(aᵢ−1). Multiplying by the product of (pᵢ+1) yields the displayed formula.",
+      "dependencies": "Mathlib supplies Nat.primeFactors, finite products and natural division. The proof of exactness is the canonical prime decomposition.",
+      "hypotheses": "Since n ≥ 2, every factor has positive multiplicity and the positive product of the distinct primes divides n.",
+      "nonvacuity": "The prime-factor product has no zero factor and the quotient is positive, so the value is positive throughout the source domain.",
+      "quantifiers": "For every n ≥ 2 the two finite products run over exactly the distinct prime factors of n.",
+      "scope_and_credit": "This is the multiplicative Dedekind psi used by Dimitrov. The product includes prime powers and nonsquarefree n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2, divisors 1 and 2 give 3. At n = 1 the function agrees with the source convention σ(1) = 1, outside the conjecture.",
+      "clause": "divisor-sum",
+      "conclusion": "The natural sum is cast to ℝ and used unchanged in the φ + σ and ψ + σ pair sums.",
+      "definitions": "§1 says “Finally, let σ(n) denote the sum-of-divisors function. Its explicit form is given by” and gives \\sigma(n)=\\prod_{i=1}^{k}\\frac{p_{i}^{a_{i}+1}-1}{p_{i}-1}\\,,\\hskip 20.00003pt\\sigma(1)=1\\,. ArithmeticFunction.sigma 1 n sums d^1 over divisors d of n. The product of local geometric sums gives the same formula.",
+      "dependencies": "Mathlib supplies ArithmeticFunction.sigma, with exponent one, and casts its natural value to ℝ.",
+      "hypotheses": "The source's n ≥ 2 makes the divisor sum finite and the pᵢ−1 denominators in the product formula positive.",
+      "nonvacuity": "The positive divisor 1 belongs to every admitted n and contributes one to the sum.",
+      "quantifiers": "For every admitted n, the summation runs over all its positive divisors and is independent of k.",
+      "scope_and_credit": "The divisor-sum convention is that of §1 and contributes to the full §2 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 these are the unpowered pair sums. At n = 2 they are 4^k, 4^k and 6^k. At k = 0 the powers would give 1, outside the source range.",
+      "clause": "powered-sums",
+      "conclusion": "The Lean lets name exactly the three powers occurring throughout the printed inequality.",
+      "definitions": "The three powered numerators of §2 Conjecture 7 are (φ(n)+ψ(n))^k, (φ(n)+σ(n))^k and (ψ(n)+σ(n))^k, in that order. The same powers recur in the denominators.",
+      "dependencies": "Mathlib supplies real addition and the natural power on ℝ. These lets introduce abbreviations only.",
+      "hypotheses": "The arithmetic functions are positive at all admitted n. Real addition precedes exponentiation by the natural k.",
+      "nonvacuity": "Every powered sum is positive, and the sum of any two is positive as well.",
+      "quantifiers": "These three abbreviations are evaluated for every n ≥ 2 and every k ≥ 1.",
+      "scope_and_credit": "Exponents on whole pair sums match the placement in Dimitrov's Conjecture 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2, k = 1, the left side is 4/10+4/10+6/8 = 31/20 and the right side is 31/20. For k = 1 generally the bound expands to (6n²+3n+1)/(2n(2n+1)), the right side of (5). The three left denominators expand to φ+ψ+2σ, φ+σ+2ψ and ψ+σ+2φ respectively.",
+      "clause": "ratios-and-bound",
+      "conclusion": "The direction is ≥. The numerator is 4N^(2k)+(N+1)^(2k)+N^k(N+1)^k, and the denominator is twice the sum N^(2k)+N^k(N+1)^k.",
+      "definitions": "The display at §2 Conjecture 7 reads \\displaystyle\\frac{\\big(\\varphi(n)+\\psi(n)\\big)^{k}}{\\big(\\varphi(n)+\\sigma(n)\\big)^{k}+\\big(\\psi(n)+\\sigma(n)\\big)^{k}}+\\frac{\\big(\\varphi(n)+\\sigma(n)\\big)^{k}}{\\big(\\varphi(n)+\\psi(n)\\big)^{k}+\\big(\\psi(n)+\\sigma(n)\\big)^{k}}\n\\displaystyle+\\frac{\\big(\\psi(n)+\\sigma(n)\\big)^{k}}{\\big(\\varphi(n)+\\psi(n)\\big)^{k}+\\big(\\varphi(n)+\\sigma(n)\\big)^{k}}\\geq\\frac{4n^{2k}+(n+1)^{2k}+n^{k}(n+1)^{k}}{2\\big(n^{2k}+n^{k}(n+1)^{k}\\big)}\\,. Here N is the real cast of n. Substituting the powers for x, y and z gives the three displayed fractions in order.",
+      "dependencies": "All fractions use real division and real order. The quotient in the separate definition of psi is the only natural-number division.",
+      "hypotheses": "Positive x, y and z make all left denominators positive. N ≥ 2 gives N^(2k) > 0 and N^k(N+1)^k > 0, so the right denominator is positive.",
+      "nonvacuity": "The real denominators never vanish in range. The prime boundary n = 2 is admitted and attains equality, so the comparison includes concrete instances with a sharp bound.",
+      "quantifiers": "The lower bound holds at each pair n ≥ 2 and k ≥ 1, with k shared by all three numerators and the six denominator summands on the left and by the bound.",
+      "scope_and_credit": "Dimitrov proposes the general inequality as Conjecture 7 and proves k = 1 in Theorem 5, equation (5), with proof in §7. Equality classification is outside the requested statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9cadee47c4c7f498fbf2205d98c8534ce49c2ecc97b1637e7bfa0b3ee657318a",
+  "repository": "lean4human/L4H-20261207-223358-A1F4-DimitrovPoweredPairSumRatiosConjecture7",
+  "reviewer_operation": "site-review-Gf00C9rIjBE8vaPe8bGj6W1NdY0VmYvhCZhS75XygFc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I reviewed the full display under §2 Conjecture 7 in the fixed arXiv HTML, including both equation rows, its only quantifier sentence, and all three imported function definitions in §1. The frozen README is the byte-anchored manuscript for the submission clauses. The audit cites the paper's exact words and formulas separately. Substituting the three Lean powers into the three ratios recovers all source terms, their denominators and the same lower bound in the same direction. Examination of §2 and the later proofs identifies Theorem 5 (5), proved in §7, as the k = 1 specialization. The paper calls the all-k statement Conjecture 7. The lower endpoints are included, and no other conjecture or equality classification is part of its requested claim.",
+  "source_digest": "74c1779d5d03021f72d3b515af314563b95066fec71d2b78c034daf76be4ed69",
+  "target_id": "proposition"
+}

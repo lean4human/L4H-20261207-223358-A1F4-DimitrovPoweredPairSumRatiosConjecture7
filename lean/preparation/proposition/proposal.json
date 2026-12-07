@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers n ≥ 2 and k ≥ 1",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "φ is Euler’s totient",
+      "id": "totient",
+      "lean_fragment": "let a : ℝ := Nat.totient n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "ψ is Dedekind’s function ψ(n) = (n / ∏_{p|n} p) ∏_{p|n}(p+1) over distinct prime divisors p",
+      "id": "dedekind-psi",
+      "lean_fragment": "let psi : ℕ := n / n.primeFactors.prod (fun p => p) * n.primeFactors.prod (fun p => p + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "σ is the sum of the positive divisors",
+      "id": "divisor-sum",
+      "lean_fragment": "let c : ℝ := ArithmeticFunction.sigma 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let x = (a + b)^k, y = (a + c)^k, and z = (b + c)^k.",
+      "id": "powered-sums",
+      "lean_fragment": "let x : ℝ := (a + b) ^ k\n  let y : ℝ := (a + c) ^ k\n  let z : ℝ := (b + c) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then x / (y + z) + y / (x + z) + z / (x + y) ≥ (4 · n^(2 · k) + (n + 1)^(2 · k) + n^k · (n + 1)^k) / (2 · (n^(2 · k) + n^k · (n + 1)^k)).",
+      "id": "ratios-and-bound",
+      "lean_fragment": "x / (y + z) + y / (x + z) + z / (x + y) ≥\n    (4 * N ^ (2 * k) + (N + 1) ^ (2 * k) + N ^ k * (N + 1) ^ k) / (2 * (N ^ (2 * k) + N ^ k * (N + 1) ^ k))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-307eb950ac48d775efc4563100c7e674fbefc575",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the complete inequality with universal exponent and argument, real ratios, and the exact lower-bound expression printed in the paper.",
+      "credit": "S. I. Dimitrov posed Conjecture 7 and proved its k = 1 case in Theorem 5. The full positive result is available separately in TrureTuring's DimitrovPairSumC7.result. Its C4/C5 dependency records an Apache-2.0 port from the repository of Michael Mazur, which discloses substantive OpenAI Codex generation under his direction.",
+      "motivation": "Dimitrov studies lower bounds for expressions in Euler's totient, Dedekind's psi and the divisor sum. The conjecture asks for one explicit bound valid for every positive exponent on the pair sums.",
+      "statement": "For every pair of integers n ≥ 2 and k ≥ 1, set a = φ(n), b = ψ(n), and c = σ(n). Let x = (a + b)^k, y = (a + c)^k, and z = (b + c)^k. Then x / (y + z) + y / (x + z) + z / (x + y) ≥ (4 · n^(2 · k) + (n + 1)^(2 · k) + n^k · (n + 1)^k) / (2 · (n^(2 · k) + n^k · (n + 1)^k)).",
+      "title": "Dimitrov’s Conjecture 7 on ratios of powered pairwise sums"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留原文对参数和指数的全称量词、实数除法、三项分式和原式右端。",
+      "credit": "S. I. Dimitrov 提出猜想 7，并在定理 5 证明指数为 1 的情形。TrureTuring 的 DimitrovPairSumC7.result 给出完整证明。其 C4/C5 依赖注明了从 Michael Mazur 仓库移植的 Apache-2.0 代码。该仓库披露了由 Mazur 指导、OpenAI Codex 生成的实质内容。",
+      "motivation": "Dimitrov 研究欧拉函数、戴德金函数与因数和函数所构成的表达式的下界。猜想要求对两两和取任意正整数次幂后给出同一个显式下界公式。",
+      "statement": "对任意整数 n ≥ 2、k ≥ 1，令 a = φ(n)、b = ψ(n)、c = σ(n)。取 x = (a + b)^k、y = (a + c)^k、z = (b + c)^k。则 x / (y + z) + y / (x + z) + z / (x + y) ≥ (4 · n^(2 · k) + (n + 1)^(2 · k) + n^k · (n + 1)^k) / (2 · (n^(2 · k) + n^k · (n + 1)^k))。",
+      "title": "Dimitrov 关于两两和取幂后的比值的猜想 7"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-223358-A1F4-DimitrovPoweredPairSumRatiosConjecture7",
+  "review_scope": {
+    "boundary_cases": "At (n,k) = (2,1), the arithmetic functions are (1,3,3) and both sides give 31/20. Every prime gives powered pair sums (2n)^k,(2n)^k,(2(n+1))^k and equality. The case k = 0 would give 3/2 on both sides. The case n = 1, k = 1 would give 3/2 < 5/3. Both extrapolations lie outside the original range.",
+    "correspondence": {
+      "conclusion": "Each positive powered sum is divided by the sum of the other two, and the sum of those three fractions is at least the exact printed rational expression in n and k.",
+      "correspondence": "I checked the fixed HTML display and its §1 definitions against the frozen README and the actual GitHub blob. Expanding the real lets recovers each numerator and denominator from the source. The frozen English and Chinese readings retain the same definitions, bounds and direction.",
+      "definitions": "Section 1 provides Euler's totient, the multiplicative Dedekind psi and the divisor sum. Nat.totient and ArithmeticFunction.sigma 1 n have those meanings. The exact quotient by the product of distinct primes reduces each multiplicity by one as required by the psi formula.",
+      "hypotheses": "Both lower bounds are inclusive. Natural numbers under these bounds identify exactly with the allowed integers. Each input n and exponent k is independent.",
+      "reviewer": "site-review-Gf00C9rIjBE8vaPe8bGj6W1NdY0VmYvhCZhS75XygFc",
+      "scope": "The entire §2 Conjecture 7 is included. Theorem 5, equation (5), is the k = 1 specialization. The paper presents the general exponent as a conjecture, and subsequent Lean evidence is separately credited.",
+      "source_statement": "ArXiv 2606.12484v1, §2 Conjecture 7, says “For every integers k ≥ 1 and n ≥ 2, we have” followed by \\displaystyle\\frac{\\big(\\varphi(n)+\\psi(n)\\big)^{k}}{\\big(\\varphi(n)+\\sigma(n)\\big)^{k}+\\big(\\psi(n)+\\sigma(n)\\big)^{k}}+\\frac{\\big(\\varphi(n)+\\sigma(n)\\big)^{k}}{\\big(\\varphi(n)+\\psi(n)\\big)^{k}+\\big(\\psi(n)+\\sigma(n)\\big)^{k}}\n\\displaystyle+\\frac{\\big(\\psi(n)+\\sigma(n)\\big)^{k}}{\\big(\\varphi(n)+\\psi(n)\\big)^{k}+\\big(\\varphi(n)+\\sigma(n)\\big)^{k}}\\geq\\frac{4n^{2k}+(n+1)^{2k}+n^{k}(n+1)^{k}}{2\\big(n^{2k}+n^{k}(n+1)^{k}\\big)}\\,. See https://arxiv.org/html/2606.12484v1#Thmconjecture7."
+    },
+    "dependencies": "The registered proposition imports Mathlib only. It uses the natural totient, the positive divisor sum with exponent one, the prime-factor finset, exact natural division, casting to ℝ and the real arithmetic operators.",
+    "domains": "n and k are natural numbers constrained to the original positive integer ranges. Arithmetic-function values and n are cast to ℝ for the pair sums, powers and inequality. psi is computed by exact natural division before casting.",
+    "nonvacuity": "The admissible domain includes (2,1). Each arithmetic-function value is positive on n ≥ 2, so the three sums of powers are positive. Positivity of N and N+1 gives a positive right denominator.",
+    "preparer": "site-publication-307eb950ac48d775efc4563100c7e674fbefc575",
+    "reviewer": "site-review-Gf00C9rIjBE8vaPe8bGj6W1NdY0VmYvhCZhS75XygFc",
+    "source_sha256": "74c1779d5d03021f72d3b515af314563b95066fec71d2b78c034daf76be4ed69",
+    "target_digest": "80afd3bbd5fe1d1d75cb6f331ba7947d3c2cc4766651f218621ecfd9149f1de3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Dimitrov"
+    ],
+    "locator": "arXiv:2606.12484v1, §2, Conjecture 7.",
+    "path": "README.md",
+    "prior_credit": "S. I. Dimitrov proposed Conjecture 7. Theorem 5 gives k = 1 after simplifying the right-hand side. TrureTuring’s DimitrovPairSumC7.result proves the full conjecture using DimitrovPsiSigmaSeparation.separation and DimitrovNesbittOppositeGap.opposite_gap. Its imported C4/C5 module separately credits Michael Mazur’s Apache-2.0 development, which discloses substantive OpenAI Codex generation under his direction.",
+    "revision": "307eb950ac48d775efc4563100c7e674fbefc575",
+    "sha256": "74c1779d5d03021f72d3b515af314563b95066fec71d2b78c034daf76be4ed69"
+  },
+  "source_digest": "74c1779d5d03021f72d3b515af314563b95066fec71d2b78c034daf76be4ed69",
+  "sources": {
+    "README.md": {
+      "sha256": "74c1779d5d03021f72d3b515af314563b95066fec71d2b78c034daf76be4ed69"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →\n  let psi : ℕ := n / n.primeFactors.prod (fun p => p) * n.primeFactors.prod (fun p => p + 1)\n  let a : ℝ := Nat.totient n\n  let b : ℝ := psi\n  let c : ℝ := ArithmeticFunction.sigma 1 n\n  let N : ℝ := n\n  let x : ℝ := (a + b) ^ k\n  let y : ℝ := (a + c) ^ k\n  let z : ℝ := (b + c) ^ k\n  x / (y + z) + y / (x + z) + z / (x + y) ≥\n    (4 * N ^ (2 * k) + (N + 1) ^ (2 * k) + N ^ k * (N + 1) ^ k) / (2 * (N ^ (2 * k) + N ^ k * (N + 1) ^ k))\n)\n",
+    "state": "preparing",
+    "target_digest": "80afd3bbd5fe1d1d75cb6f331ba7947d3c2cc4766651f218621ecfd9149f1de3"
+  },
+  "target_id": "proposition"
+}
