@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-223358-A1F4-DimitrovPoweredPairSumRatiosConjecture7",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers n ≥ 2 and k ≥ 1, set a = φ(n), b = ψ(n), and c = σ(n). Let x = (a + b)^k, y = (a + c)^k, and z = (b + c)^k. Then x / (y + z) + y / (x + z) + z / (x + y) ≥ (4 · n^(2 · k) + (n + 1)^(2 · k) + n^k · (n + 1)^k) / (2 · (n^(2 · k) + n^k · (n + 1)^k)).",
+          "title": "Dimitrov’s Conjecture 7 on ratios of powered pairwise sums",
+          "value": "The lower bound controls ratios of powered pairwise sums uniformly in both the argument n and the exponent k."
+        },
+        "zh": {
+          "statement": "对任意整数 n ≥ 2、k ≥ 1，令 a = φ(n)、b = ψ(n)、c = σ(n)。取 x = (a + b)^k、y = (a + c)^k、z = (b + c)^k。则 x / (y + z) + y / (x + z) + z / (x + y) ≥ (4 · n^(2 · k) + (n + 1)^(2 · k) + n^k · (n + 1)^k) / (2 · (n^(2 · k) + n^k · (n + 1)^k))。",
+          "title": "Dimitrov 关于两两和取幂后的比值的猜想 7",
+          "value": "这个下界对任意允许的 n 和指数 k 统一约束两两和取幂后的比值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. I. Dimitrov"
+        ],
+        "locator": "arXiv:2606.12484v1, §2, Conjecture 7.",
+        "path": "README.md",
+        "prior_credit": "S. I. Dimitrov proposed Conjecture 7. Theorem 5 gives k = 1 after simplifying the right-hand side. TrureTuring’s DimitrovPairSumC7.result proves the full conjecture using DimitrovPsiSigmaSeparation.separation and DimitrovNesbittOppositeGap.opposite_gap. Its imported C4/C5 module separately credits Michael Mazur’s Apache-2.0 development, which discloses substantive OpenAI Codex generation under his direction.",
+        "revision": "307eb950ac48d775efc4563100c7e674fbefc575",
+        "sha256": "74c1779d5d03021f72d3b515af314563b95066fec71d2b78c034daf76be4ed69"
+      },
+      "state": "preparing",
+      "target_digest": "80afd3bbd5fe1d1d75cb6f331ba7947d3c2cc4766651f218621ecfd9149f1de3"
+    }
+  }
 }
